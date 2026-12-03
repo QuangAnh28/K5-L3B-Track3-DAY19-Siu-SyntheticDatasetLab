@@ -6,7 +6,7 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ## Thông tin nhóm
 
-- Tên nhóm (không dấu, không khoảng trắng): Chưa chốt
+- Tên nhóm (không dấu, không khoảng trắng): Siu
 - Lớp: L3B
 - Nơi nộp: [Repo GitHub của nhóm](https://github.com/QuangAnh28/K5-L3B-Track3-DAY19-Siu-SyntheticDatasetLab)
 - Task nhóm chọn: Xếp lịch học cho một học sinh theo giờ rảnh của từng môn.
