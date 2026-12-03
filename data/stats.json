@@ -1,0 +1,22 @@
+{
+  "models": [
+    "liquid/lfm-3-1.7b:free"
+  ],
+  "tasks": 40,
+  "runs_per_task": {
+    "3": 40
+  },
+  "runs_total": 120,
+  "pass": 116,
+  "fail": 4,
+  "pass_rate": 0.967,
+  "kept_unique": 77,
+  "fail_by_category": {
+    "format: không phải JSON": 4
+  },
+  "tasks_with_any_pass": 40,
+  "tasks_mixed_pass_fail": 4,
+  "tasks_all_pass": 36,
+  "tasks_all_fail": 0,
+  "expected_mixed_fraction_1-p^k-(1-p)^k": 0.097
+}

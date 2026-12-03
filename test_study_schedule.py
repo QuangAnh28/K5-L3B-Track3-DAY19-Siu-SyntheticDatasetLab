@@ -19,6 +19,12 @@ class ScheduleTests(unittest.TestCase):
             ('[["Toan",{}]]', "FAIL", "hai chuỗi"),
             ('{"status":"PASS"}', "FAIL", "mảng"),
             ('', "FAIL", "JSON"),
+            # Bóc đúng một khối code bao trọn đầu ra; chữ thừa hoặc nhiều khối vẫn FAIL.
+            ('```json\n[["Toan","T3-1"],["Ly","T2-1"]]\n```', "PASS", "Đủ môn"),
+            ('```\n[["Toan","T3-1"],["Ly","T2-1"]]\n```', "PASS", "Đủ môn"),
+            ('Đây là lịch:\n```json\n[["Toan","T3-1"],["Ly","T2-1"]]\n```', "FAIL", "JSON"),
+            ('```json\n[["Toan","T3-1"]]\n```\n```json\n[["Ly","T2-1"]]\n```', "FAIL", "JSON"),
+            ('```json\n[["Toan","T2-1"],["Ly","T2-1"]]\n```', "FAIL", "trùng ca"),
         ]
         for output, expected, reason in cases:
             with self.subTest(output=output):

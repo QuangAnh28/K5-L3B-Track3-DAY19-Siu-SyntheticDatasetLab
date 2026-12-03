@@ -2,6 +2,7 @@
 
 import json
 import random
+import re
 
 
 COURSES = ("Toan", "Ly", "Hoa", "Van", "Anh", "Sinh")
@@ -56,10 +57,21 @@ def verify(options, schedule):
     return "PASS", "Đủ môn, đúng giờ rảnh và không trùng ca."
 
 
+_FENCE = re.compile(r"\A\s*```(?:json)?[ \t]*\n(.*?)\n?```\s*\Z", re.DOTALL)
+
+
+def unwrap_fence(output):
+    """Bóc đúng một khối ```json ... ``` bao trọn đầu ra; chữ ngoài khối hoặc nhiều khối thì giữ nguyên."""
+    match = _FENCE.match(output)
+    if match and "```" not in match.group(1):
+        return match.group(1)
+    return output
+
+
 def step(options, output):
     """Submit the model's raw text once and grade the resulting schedule."""
     try:
-        schedule = json.loads(output)
+        schedule = json.loads(unwrap_fence(output))
     except (ValueError, RecursionError):
         return "FAIL", "Không đọc được lịch JSON."
     return verify(options, schedule)

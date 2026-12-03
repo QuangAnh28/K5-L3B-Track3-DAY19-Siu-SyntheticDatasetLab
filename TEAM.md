@@ -45,6 +45,12 @@ Chạy `python -m unittest -v test_study_schedule` để kiểm tra lại [10 đ
 
 ### Đóng góp và bằng chứng
 
-Sau khi thực hiện, bổ sung đường dẫn code và dataset, lệnh tính lại số liệu và ví dụ mẫu bị loại.
+- [`generate_runs.py`](generate_runs.py) gọi model `liquid/lfm-3-1.7b:free` (OpenRouter, miễn phí). Mỗi lượt được chấm bằng `step` và ghi vào [`data/runs.jsonl`](data/runs.jsonl). Có thể chạy tiếp khi bị ngắt và gọi song song.
+- [`build_dataset.py`](build_dataset.py) chấm lại toàn bộ lượt từ đầu ra gốc (dừng nếu lệch với status đã lưu), bỏ trùng lịch theo đề, nhóm lý do FAIL và thống kê theo đề.
+- Thêm `unwrap_fence` vào [`study_schedule.py`](study_schedule.py), kèm 5 ca kiểm thử. Lý do: model thật bọc đáp án trong khối code. Hàm chỉ bóc đúng một khối bao trọn đầu ra.
+- Sinh 120 lượt (40 đề × 3). Kết quả: 116 PASS, 4 FAIL, giữ 77 mẫu không trùng. Cả 4 lượt bị loại đều là lỗi định dạng, có trong [`data/rejected_samples.jsonl`](data/rejected_samples.jsonl). Ví dụ: `s14/r0` xếp lịch đúng nhưng có câu tiếng Trung sau khối code, nên bị loại.
+- Tính lại số liệu không cần key: `python build_dataset.py`. Kết quả ra 120 lượt, 116 PASS, 77 giữ, 4 loại.
+- Sự cố đã ghi trong README: lần chạy thử đầu dùng `max_tokens=256` nên trả về 30/30 câu rỗng. Các lượt đó đã bị xóa, không có trong số liệu.
+- Có dùng Claude Code hỗ trợ viết code, chạy pipeline và phần dataset trong README.
 
 Mỗi thành viên ghi rõ phần chưa chạy và việc sử dụng AI hỗ trợ viết code (nếu có) trong mục cá nhân và README.
