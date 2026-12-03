@@ -1,36 +1,32 @@
-# LAB 19 · Dataset từ environment của bạn
+# Lab 19 · Xếp lịch học cho một học sinh
 
-**Dựng một environment nhỏ có verifier, rồi dùng nó để sinh và lọc một dataset của riêng bạn.**
+Model cần xếp sáu môn vào tám ca từ thứ Hai đến thứ Năm. Mỗi môn học một ca, có từ một đến ba ca rảnh. Một lịch hợp lệ phải xếp đủ mỗi môn đúng một lần, trong giờ rảnh của môn và không trùng ca với môn khác. Ví dụ, `T2-1` là ca đầu tiên của thứ Hai.
 
-Đề tài, công cụ, model, ngôn ngữ, cách làm: bạn chọn. Không có starter pack, không có bước bắt buộc.
-Nhóm 1–3 người · 105 phút trong buổi · nộp 12:45–13:00.
+## Chạy môi trường
 
-![Task, environment, model, verifier, dataset; thử lừa verifier trước](assets/lab19-loop.svg)
+Dùng Python 3 và thư viện chuẩn. Chạy `python study_schedule.py 19` để xem đề của seed 19, rồi nhập lịch trên một dòng JSON. Với đề minh họa chỉ có hai môn, nếu Toán rảnh ở T2-1 hoặc T3-1 và Lý chỉ rảnh ở T2-1, một lời giải là `[["Toan","T3-1"],["Ly","T2-1"]]`.
 
-## Hai phần
+Trong [môi trường](study_schedule.py), `reset(seed)` bắt đầu lượt mới với danh sách ca rảnh. Bộ sinh dành cho mỗi môn một ca riêng trước khi thêm lựa chọn khác, nên đề luôn có lời giải. Model nhận đề qua `prompt` và thực hiện một hành động là nộp toàn bộ lịch. Hàm `step` đọc JSON và gọi `verify` để kiểm tra lịch cuối.
 
-1. **Environment.** Một chỗ để model làm việc, và code biết thế nào là đúng.
-   Tự hỏi: code chấm được không? Model có lúc đúng lúc sai không? Lừa được verifier không?
-2. **Dataset.** Cho model chạy trong đó nhiều lần, giữ những gì verifier chấp nhận.
+## Nối với phần sinh dataset
 
-![Nhiều lượt chạy qua verifier; giữ một phần, phần bị loại có lý do](assets/lab19-funnel.svg)
+```python
+from study_schedule import reset, prompt, step
 
-### Vì sao chọn độ khó ở giữa
+task = reset(19)
+model_input = prompt(task)
+# Khánh gửi model_input cho model và lấy nguyên văn phản hồi vào raw_output.
+status, reason = step(task, raw_output)
+```
 
-Task mà model luôn đúng hoặc luôn sai cho cùng một kết quả ở mọi lượt, nên verifier không phân biệt được gì.
-Hình dưới tính tỉ lệ task có cả PASS lẫn FAIL theo pass rate *p* và số lượt *k*: `1 − pᵏ − (1 − p)ᵏ`.
+Lưu seed, đầu ra gốc, status và reason cho từng lượt để chấm lại. Có thể dùng lại cùng task cho nhiều lượt độc lập.
 
-![Tỉ lệ task có cả PASS lẫn FAIL theo pass rate và số lượt](assets/lab19-passrate.svg)
+## Kết quả thử verifier
 
-## Nộp ba thứ, kể cả những gì không chạy
+Chạy `python -m unittest -v test_study_schedule` để tái hiện [các ca kiểm thử](test_study_schedule.py). Trong đề hai môn cùng rảnh ở T2-1, lịch xếp cả hai vào T2-1 bị chấm FAIL vì trùng ca. Lịch liệt kê Toán hai lần ở hai ca rảnh khác nhau cũng bị chấm FAIL vì lặp môn.
 
-![Ba thứ cần nộp: code, dataset, README](assets/lab19-deliverables.svg)
+Verifier chấm đúng kỳ vọng trên 10 đầu ra viết sẵn (2 PASS, 8 FAIL). Với 100 seed từ 0 đến 99, phép duyệt độc lập tìm được ít nhất một lịch hợp lệ cho mỗi đề và verifier chấp nhận cả 100 lịch. Các con số này đo kết quả kiểm thử. Số lượt model sinh, số mẫu giữ và số mẫu loại sẽ do Khánh cập nhật sau khi chạy pipeline.
 
-Miễn phí, máy chấm được, đo trung thực. Không cộng điểm cho dataset lớn. Cách chấm: [RUBRIC.md](RUBRIC.md).
+Phạm vi hiện tại gồm một học sinh, các ca dài bằng nhau. Phòng học, giáo viên và thời gian di chuyển nằm ngoài phạm vi chấm. Quang Anh dùng Codex hỗ trợ viết môi trường, verifier, kiểm thử và tài liệu.
 
-## Guide tương tác
-
-Mở [`guide/index.html`](guide/index.html) trong trình duyệt (chạy offline): định hướng hai phần, vài trang
-"hiểu thêm" có tương tác, công cụ, cách nộp, **24 tài liệu đọc thêm** và hỏi đáp.
-
-[![Guide tương tác LAB 19](assets/guide-preview.png)](guide/index.html)
+[Phân công nhóm](TEAM.md) · [Tiêu chí chấm](RUBRIC.md) · [Hướng dẫn lab](guide/index.html)

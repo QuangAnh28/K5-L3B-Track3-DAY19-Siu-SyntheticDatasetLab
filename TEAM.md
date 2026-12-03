@@ -9,7 +9,7 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 - Tên nhóm (không dấu, không khoảng trắng): Chưa chốt
 - Lớp: L3B
 - Nơi nộp: [Repo GitHub của nhóm](https://github.com/QuangAnh28/K5-L3B-Track3-DAY19-Siu-SyntheticDatasetLab)
-- Task nhóm chọn: Chưa chốt
+- Task nhóm chọn: Xếp lịch học cho một học sinh theo giờ rảnh của từng môn.
 
 ## Thành viên
 
@@ -31,7 +31,9 @@ Hai thành viên cùng chọn task, thống nhất điều kiện đúng và m�
 
 ### Đóng góp và bằng chứng
 
-Sau khi thực hiện, bổ sung đường dẫn file hoặc commit, lệnh chạy ca thử và kết quả thực tế.
+Đã xây dựng [môi trường xếp lịch và verifier](study_schedule.py). Khi hai môn cùng chọn một ca mà từng môn đều rảnh, verifier trả FAIL vì lịch của học sinh bị trùng. Khi một môn xuất hiện hai lần để bù cho môn bị thiếu, verifier cũng trả FAIL.
+
+Chạy `python -m unittest -v test_study_schedule` để kiểm tra lại [10 đầu ra mẫu và khả năng giải của 100 đề](test_study_schedule.py). Cả hai nhóm kiểm thử đều đạt. Có dùng Codex hỗ trợ viết code, kiểm thử và tài liệu.
 
 ## LeNgocKhanh-2A202603804
 
