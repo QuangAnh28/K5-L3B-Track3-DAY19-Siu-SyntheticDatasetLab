@@ -6,41 +6,43 @@ Hai phần: **environment** (task + verifier) và **dataset** (sinh → chấm �
 
 ## Thông tin nhóm
 
-- Tên nhóm (`TenNhom`, không dấu, không khoảng trắng):
-- Lớp: `L3A` / `L3B`
-- Nơi nộp (repo, notebook hoặc thư mục; hình thức tự do, miễn người khác mở ra và hiểu được):
-- Task nhóm chọn:
+- Tên nhóm (không dấu, không khoảng trắng): Chưa chốt
+- Lớp: L3B
+- Nơi nộp: [Repo GitHub của nhóm](https://github.com/QuangAnh28/K5-L3B-Track3-DAY19-Siu-SyntheticDatasetLab)
+- Task nhóm chọn: Chưa chốt
 
 ## Thành viên
 
-Họ tên đầy đủ và MSSV của mọi thành viên. Nhóm một người chỉ điền dòng 1; nhóm hai người để trống dòng 3.
-
-Vai do nhóm tự chia theo hai phần của lab:
-
-- **Environment:** task, `reset` / action / `step`, chỗ model làm việc.
-- **Verifier:** code trả PASS hoặc FAIL kèm lý do, và một ca đã thử lừa verifier (kết quả, và cách vá nếu lách được).
-- **Dataset và README:** số lượt sinh, số giữ, vài mẫu bị loại kèm lý do, giới hạn còn thiếu.
-
 | STT | Họ và tên | MSSV | Vai |
 | --: | --------- | ---- | --- |
-|   1 |           |      |     |
-|   2 |           |      |     |
-|   3 |           |      |     |
+| 1 | Nguyễn Quốc Quang Anh | 2A202604120 | Xây dựng environment và verifier |
+| 2 | Lê Ngọc Khánh | 2A202603804 | Sinh, chấm và lọc dataset |
+| 3 | | | |
 
-## Cá nhân
+Hai thành viên cùng chọn task, thống nhất điều kiện đúng và một ví dụ đầu vào/đầu ra trước khi viết code. Khi ghép hai phần, cả hai cùng kiểm tra vài mẫu PASS và FAIL, đối chiếu số liệu và rà soát bài nộp.
 
-Mỗi thành viên tự viết một mục bên dưới (chép mẫu, đổi tiêu đề thành họ tên không dấu và MSSV, ví dụ `## NguyenVanAn-20241234`).
-
-## HoVaTen-MSSV
+## NguyenQuocQuangAnh-2A202604120
 
 ### Phần việc phụ trách
 
-Phần 1 (environment, verifier) hay phần 2 (sinh, chấm, lọc), và file nào.
+- Xây dựng môi trường gồm trạng thái ban đầu, thao tác được phép và cách cập nhật trạng thái.
+- Viết verifier trả PASS hoặc FAIL kèm lý do. Thử ít nhất một đáp án sai có vẻ hợp lệ, ghi nhận kết quả và sửa verifier nếu đáp án đó lọt qua.
+- Viết phần mô tả task, điều kiện chấm và kết quả ca thử trong README.
 
-### Đóng góp cụ thể
+### Đóng góp và bằng chứng
 
-Task làm gì và verifier kiểm điều kiện nào. Ca đã thử lừa: verifier chấm gì, vá thế nào nếu lách được. Nếu phụ trách dataset: sinh bao nhiêu, giữ bao nhiêu, vì sao loại. Nếu dùng AI coding assistant, ghi một dòng ở đây và trong README.
+Sau khi thực hiện, bổ sung đường dẫn file hoặc commit, lệnh chạy ca thử và kết quả thực tế.
 
-### Bằng chứng
+## LeNgocKhanh-2A202603804
 
-Đường dẫn file hoặc mã commit. Một lệnh hoặc một lần chạy người khác tính lại được (số sinh, số giữ, số loại). Phần chưa chạy: ghi đúng tình trạng trong mục này và trong README.
+### Phần việc phụ trách
+
+- Viết code cho model chạy nhiều lượt, lưu đầu ra từng lượt và gọi verifier để chấm.
+- Tạo dataset từ các mẫu được giữ. Lưu riêng vài mẫu bị loại kèm lý do và đối chiếu số lượt sinh, số giữ, số loại.
+- Viết phần số liệu, cách chạy lại và giới hạn dữ liệu trong README.
+
+### Đóng góp và bằng chứng
+
+Sau khi thực hiện, bổ sung đường dẫn code và dataset, lệnh tính lại số liệu và ví dụ mẫu bị loại.
+
+Mỗi thành viên ghi rõ phần chưa chạy và việc sử dụng AI hỗ trợ viết code (nếu có) trong mục cá nhân và README.
